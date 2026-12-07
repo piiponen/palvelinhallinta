@@ -17,7 +17,7 @@
         h1 + h2     { border-top: none; padding-top: 0;}
                 
         ul          { list-style-position: inside; display: flex; flex-direction: column; gap: 20px; }
-        h1          { font-size: 250%; margin: 50px 0; padding-bottom: 10px; border-bottom: 2px solid; }
+        h1          { font-size: 250%; margin: 30px 0; padding-bottom: 10px; border-bottom: 2px solid; }
         h2          { font-size: 150%; margin: 40px 0 20px; padding-top: 30px; border-top: 3px solid gray; }
         h3          { font-size: 120%; margin: 40px 0 30px; }
         
@@ -38,7 +38,7 @@
 
 <body>
 
-    <h1>Harjoitus : </h1>
+    <h1>Harjoitus 5: Gitar Hero</h1>
 
     <div class="hostit">
     
@@ -73,30 +73,35 @@
         </div>
     </div>
     
-    <h2>x) Tiivistys </h2>
+    <h2>x) Tiivistys: "1.3 Getting Started - What is Git?" (Chacon & Straub. 2014. Pro Git: 2nd edition)</h2>
     
-        <p>- </p>
-
-    <h2>x) Tiivistys </h2>
-            
-    <h3> </h3>
-        
-        <p>- </p>
+        <p>Luvussa kerrotaan Git-versionhallintajärjestelmän perusajatuksesta, toimintatavasta, eroista muihin VCS-työkaluihin, sekä tiedostojen kolmesta ns. "päätilasta".</p>
             <ul>
-                <li> </li>
-
+                <li>Koko versiohistoria omista muutoksista on paikallinen, vaikka käyttäjä työskentelisi etärepositorion parissa.</li>
+                <li>Kaikista muutoksista (commit) Git luo aina tarkistesumman (SHA-1), jotta muutoksista jää aina jälki.</li>
+                <li>Kolme tilaa, jossa tiedosto voi pääasiallisesti olla: Tiedostoa on muokattu mutta muutoksia ei ole tallennettu (<code>modified</code>), Tiedoston muutokset on merkitty seuraavaan committiin(<code>staged</code>) tai muutokset on tallennettu paikalliseen versiohistoriaan (<code>committed</code>)</li>
             </ul>
 
-    <h2>y) </h2>
+    <h2>x) Tiivistys: Git:n keskeisimmät komennot</h2>
+            
+            <ul>
+                <li><code>git add --all</code>: Lisää kaikki tehdyt muutokset (Mm. muokatut, uudet sekä poistetut tiedostot) "Indexiin" (tunnetummin "staging area").</li>
+                <li><code>git commit</code>: Lukee muutosalueelle ("Index") lisätyt muutokset, ja tallentaa ne epositorioon. Avaa oletustekstieditorin, johon kirjataan muutokset (commit message. </li>
+                <li><code>git pull</code>: Hakee toisten käyttäjien toteutetut muutokset etärepositoriosta, sekä yhdistää ne paikalliseen haaraan (branch).</li>
+                <li><code>git push</code>: Lähettää paikallisesti tehdyt muutokset etärepositorioon.</li>
+            </ul>
 
-    <h2>a) </h2>    
-        
-        <p> </p>
+    <h2>a) Uusi repositorio Githubiin</h2>    
 
         <div class="kuvat-contti">
-            <img src="Kuvat/ " class="kuvat" alt="kuva"> 
-
+            <img src="Kuvat/h5a0.png" class="kuvat" alt="kuva"> 
         </div>
+
+        <ul>
+            <li>Nimi: ph-testrepo-sunshine</li>
+            <li>Lisenssi: GNU GPL 3.0</li>
+
+        </ul>
     
     <h2>b) </h2>    
         
@@ -130,7 +135,7 @@
 
     <h2>Lähdeluettelo</h2>
         
-        <p> </p>
+        <p>Chacon, S & Straub, B | 2014 | Pro Git: 2nd Edition | Apress | E-Book</p>
 
     
 </body>

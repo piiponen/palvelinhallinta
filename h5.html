@@ -86,7 +86,7 @@
             
             <ul>
                 <li><code>git add --all</code>: Lisää kaikki tehdyt muutokset (Mm. muokatut, uudet sekä poistetut tiedostot) "Indexiin" (tunnetummin "staging area").</li>
-                <li><code>git commit</code>: Lukee muutosalueelle ("Index") lisätyt muutokset, ja tallentaa ne epositorioon. Avaa oletustekstieditorin, johon kirjataan muutokset (commit message. </li>
+                <li><code>git commit</code>: Lukee muutosalueelle ("Index") lisätyt muutokset, ja tallentaa ne repositorioon. Avaa oletustekstieditorin, johon kirjataan muutokset (commit message. </li>
                 <li><code>git pull</code>: Hakee toisten käyttäjien toteutetut muutokset etärepositoriosta, sekä yhdistää ne paikalliseen haaraan (branch).</li>
                 <li><code>git push</code>: Lähettää paikallisesti tehdyt muutokset etärepositorioon.</li>
             </ul>
@@ -103,39 +103,64 @@
 
         </ul>
     
-    <h2>b) Testirepositorion kloonaus</h2>    
+    <h2>b) Testirepositorion kloonaus sekä muutosten "committaus"</h2>    
         
-        <p>Seuraavaksi kloonattiin repositorio </p>
+        <p>Hain repositorion paikalliseen virtuaalimasiinaan (deb_vm1) SSH:n avulla suojatusti: <code>git clone git@github.com:piiponen/ph-testrepo-sunshine.git</code></p>
+        <p>Sitten kokeilumielinen muutos Nano-tekstieditorilla <code>nano README.md</code> sekä hakemiston lisäys <code>mkdir dir0</code>. Lopuksi muutosten tallennus paikallisesta versiosta repositorioon: <code>git add .</code> ja <code>git commit</code>.</p>
+            <div class="kuvat-contti">
+                <img src="Kuvat/h5_b0.png" class="kuvat" alt="kuva">
+                <img src="Kuvat/h5_b2.png" class="kuvat" alt="kuva"> 
+            </div>
+        <p>Tässä kohtaa piti vielä konfiguroida käyttäjätunnukset Git:le, jotta versiohallinnassa näkyisi kuka muutoksia on tehnyt. Sähköpostitunnus <code>git config --global user.email "debadmin@debvm1.com"</code> sekä käyttäjän nimi <code>git config --global user.name "debadmin"</code>. Parametri <code>--global</code> määrittelee nämä koskemaan kaikkia tulevia sekä nykyisiä repositorioita.</p>
+            <div class="kuvat-contti">
+                <img src="Kuvat/h5_b1.png" class="kuvat" alt="kuva"> 
+            </div>        
+        <p>Sitten uudestaan <code>git commit</code> ja commit-viesti ("<code>readme.md edit & directory add</code>"). Lopuksi <code>git push && git pull</code> ja muutokset näkyivät repositoriossa.</p>
+            <div class="kuvat-contti">
+                <img src="Kuvat/h5_b3.png" class="kuvat" alt="kuva"> 
+            </div>
+
+    <h2>c) Typerä muutos ja resetointi</h2>    
+        
+        <p>Eli muokkasin "README.md - tiedostoa (Lisätty pohjalle <code>Do'h!</code>). Sitten kokeiltiin version palauttamista edelliseen, tallennettuun versioon (<code>git reset --hard</code>)</p>
 
         <div class="kuvat-contti">
-            <img src="Kuvat/    " class="kuvat" alt="kuva"> 
-        
+            <img src="Kuvat/h5_c0.png" class="kuvat" alt="kuva"> 
         </div>
 
-    <h2>c) </h2>    
+    <h2>d) Muutoslokin tutkiminen</h2>    
         
-        <p> </p>
+        <p><code>git log</code> tulostaa listan tallennetuista muutoksista ("commits") repositorioon</p>
+            <ul>
+                <li><code>commit</code> + <code>"checksum"</code>: Jokaisen tallennetun muutoksen uniikki tunniste</li>
+                <li><code>(HEAD -> main, origin/main, origin/HEAD)</code>: Muutokset on ajettu "main" - haaraan</li>
+                <li><code>Log Exercise</code> sekä <code>readme.md edit & directory add</code>: Commit-viestit. Jos jokainen viesti olisi identtinen, voi versiot tunnistaa tarkistesummalla.</li>
+            </ul>
 
         <div class="kuvat-contti">
-            <img src="Kuvat/    " class="kuvat" alt="kuva"> 
-
+            <img src="Kuvat/h5_d0.png" class="kuvat" alt="kuva">
         </div>
 
-        <p> </p>
+    <h2>e) Ansiblella muutokset README.md:n</h2>
 
-    <h2>d) </h2>    
-        
-        <p> </p>
+        <p>Eli uusi kansio paikalliseen versioon repositoriosta (<code>mkdir ansible</code>) ja sinne tarvittavat tiedostot (<code>ansible.cfg</code> ja <code>change.yml</code>)</p>
 
         <div class="kuvat-contti">
-            <img src="Kuvat/    " class="kuvat" alt="kuva">
+            <img src="Kuvat/h5_e0.png" class="kuvat" alt="kuva">
+        </div>
 
+        <p>Ansible-ajo toteutui onnistuneesti, joten lopuksi vielä <code>git add --all && git commit; git pull && git push</code></p>
+
+        <div class="kuvat-contti">
+            <img src="Kuvat/h5_e1.png" class="kuvat" alt="kuva">
+            <img src="Kuvat/h5_e2.png" class="kuvat" alt="kuva">
         </div>
 
 
     <h2>Lähdeluettelo</h2>
         
-        <p>Chacon, S & Straub, B | 2014 | Pro Git: 2nd Edition | Apress | E-Book</p>
+        <p>Chacon, S & Straub, B | 2014 | Pro Git: 2nd Edition | Apress | E-kirja</p>
+        <p></p>
 
     
 </body>
